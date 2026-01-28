@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker - Wrapped</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        h2 {
+            font-size: 1.8em;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1DB954 0%, #1ed760 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(29, 185, 84, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            color: white;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            color: white;
+        }
+
+        .counter-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            animation: slideIn 0.4s ease;
+        }
+
+        .counter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .counter-name {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .counter-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .counter-actions .btn {
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .counter-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .counter-value {
+            font-size: 4em;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .counter-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .counter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .counter-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .report-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1DB954 0%, #1ed760 100%);
+        }
+
+        .wrapped-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .wrapped-stat {
+            margin: 30px 0;
+        }
+
+        .wrapped-stat-value {
+            font-size: 5em;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            display: block;
+        }
+
+        .wrapped-stat-label {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .wrapped-list {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .wrapped-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wrapped-item-name {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .wrapped-item-count {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: slideDown 0.4s ease;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        form label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Mention Tracker</h1>
+            <p class="subtitle">Monitora le menzioni in stile Wrapped</p>
+        </header>
+
+        <div class="main-content">
+            <section class="counters-section">
+                <div class="section-header">
+                    <h2>📊 Contatori Attivi</h2>
+                    <button id="addCounterBtn" class="btn btn-primary">+ Aggiungi Contatore</button>
+                </div>
+                <div id="countersContainer"></div>
+            </section>
+
+            <section class="wrapped-section">
+                <div class="section-header">
+                    <h2>🎉 Wrapped Report</h2>
+                    <div class="report-tabs">
+                        <button class="tab-btn active" data-period="week">Settimanale</button>
+                        <button class="tab-btn" data-period="month">Mensile</button>
+                        <button class="tab-btn" data-period="year">Annuale</button>
+                    </div>
+                </div>
+                <div id="wrappedReport"></div>
+            </section>
+        </div>
+    </div>
+
+    <div id="counterModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Nuovo Contatore</h3>
+            <form id="counterForm">
+                <label for="counterName">Nome Contatore:</label>
+                <input type="text" id="counterName" required placeholder="es. conta">
+                
+                <label for="counterValue">Valore Iniziale:</label>
+                <input type="number" id="counterValue" value="0" min="0">
+                
+                <input type="hidden" id="editingCounterId">
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salva</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Annulla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        class CounterManager {
+            constructor() {
+                this.counters = this.loadCounters();
+                this.currentPeriod = 'week';
+                this.init();
+            }
+
+            init() {
+                this.renderCounters();
+                this.renderWrapped();
+                this.setupEventListeners();
+            }
+
+            loadCounters() {
+                const data = localStorage.getItem('generic_counters');
+                return data ? JSON.parse(data) : [];
+            }
+
+            saveCounters() {
+                localStorage.setItem('generic_counters', JSON.stringify(this.counters));
+            }
+
+            setupEventListeners() {
+                document.getElementById('addCounterBtn').addEventListener('click', () => {
+                    this.openModal();
+                });
+
+                document.querySelector('.close').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                document.getElementById('cancelBtn').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                document.getElementById('counterForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveCounter();
+                });
+
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentPeriod = e.target.dataset.period;
+                        this.renderWrapped();
+                    });
+                });
+
+                window.addEventListener('click', (e) => {
+                    const modal = document.getElementById('counterModal');
+                    if (e.target === modal) {
+                        this.closeModal();
+                    }
+                });
+            }
+
+            openModal(counterId = null) {
+                const modal = document.getElementById('counterModal');
+                const form = document.getElementById('counterForm');
+                const title = document.getElementById('modalTitle');
+
+                if (counterId) {
+                    const counter = this.counters.find(c => c.id === counterId);
+                    title.textContent = 'Modifica Contatore';
+                    document.getElementById('counterName').value = counter.name;
+                    document.getElementById('counterValue').value = counter.count;
+                    document.getElementById('editingCounterId').value = counterId;
+                } else {
+                    title.textContent = 'Nuovo Contatore';
+                    form.reset();
+                    document.getElementById('editingCounterId').value = '';
+                }
+
+                modal.style.display = 'block';
+            }
+
+            closeModal() {
+                document.getElementById('counterModal').style.display = 'none';
+            }
+
+            saveCounter() {
+                const name = document.getElementById('counterName').value;
+                const value = parseInt(document.getElementById('counterValue').value) || 0;
+                const editingId = document.getElementById('editingCounterId').value;
+
+                if (editingId) {
+                    const counter = this.counters.find(c => c.id === editingId);
+                    counter.name = name;
+                    counter.count = value;
+                } else {
+                    const newCounter = {
+                        id: Date.now().toString(),
+                        name: name,
+                        count: value,
+                        history: []
+                    };
+                    this.counters.push(newCounter);
+                }
+
+                this.saveCounters();
+                this.renderCounters();
+                this.renderWrapped();
+                this.closeModal();
+            }
+
+            incrementCounter(id) {
+                const counter = this.counters.find(c => c.id === id);
+                counter.count++;
+                counter.history.push({
+                    timestamp: new Date().toISOString(),
+                    action: 'increment'
+                });
+                this.saveCounters();
+                this.renderCounters();
+                this.renderWrapped();
+            }
+
+            decrementCounter(id) {
+                const counter = this.counters.find(c => c.id === id);
+                if (counter.count > 0) {
+                    counter.count--;
+                    counter.history.push({
+                        timestamp: new Date().toISOString(),
+                        action: 'decrement'
+                    });
+                    this.saveCounters();
+                    this.renderCounters();
+                    this.renderWrapped();
+                }
+            }
+
+            deleteCounter(id) {
+                if (confirm('Sei sicuro di voler eliminare questo contatore?')) {
+                    this.counters = this.counters.filter(c => c.id !== id);
+                    this.saveCounters();
+                    this.renderCounters();
+                    this.renderWrapped();
+                }
+            }
+
+            renderCounters() {
+                const container = document.getElementById('countersContainer');
+                
+                if (this.counters.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; opacity: 0.7;">
+                            <p style="font-size: 1.2em;">Nessun contatore ancora. Aggiungine uno!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.counters.map(counter => `
+                    <div class="counter-card">
+                        <div class="counter-header">
+                            <div class="counter-name">${counter.name}</div>
+                            <div class="counter-actions">
+                                <button class="btn btn-edit" onclick="app.openModal('${counter.id}')">✏️</button>
+                                <button class="btn btn-danger" onclick="app.deleteCounter('${counter.id}')">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="counter-display">
+                            <div class="counter-value">${counter.count}</div>
+                            <div class="counter-label">menzioni totali</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="btn btn-danger counter-btn" onclick="app.decrementCounter('${counter.id}')">-</button>
+                            <button class="btn btn-primary counter-btn" onclick="app.incrementCounter('${counter.id}')">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            getDateRange(period) {
+                const now = new Date();
+                const start = new Date();
+
+                switch(period) {
+                    case 'week':
+                        start.setDate(now.getDate() - 7);
+                        break;
+                    case 'month':
+                        start.setMonth(now.getMonth() - 1);
+                        break;
+                    case 'year':
+                        start.setFullYear(now.getFullYear() - 1);
+                        break;
+                }
+
+                return { start, end: now };
+            }
+
+            filterHistoryByPeriod(history, period) {
+                const { start } = this.getDateRange(period);
+                return history.filter(entry => {
+                    const entryDate = new Date(entry.timestamp);
+                    return entryDate >= start && entry.action === 'increment';
+                });
+            }
+
+            renderWrapped() {
+                const container = document.getElementById('wrappedReport');
+                const period = this.currentPeriod;
+                
+                const periodLabels = {
+                    week: 'Settimanale',
+                    month: 'Mensile',
+                    year: 'Annuale'
+                };
+
+                const stats = this.counters.map(counter => {
+                    const filteredHistory = this.filterHistoryByPeriod(counter.history, period);
+                    return {
+                        name: counter.name,
+                        count: filteredHistory.length,
+                        totalCount: counter.count
+                    };
+                }).sort((a, b) => b.count - a.count);
+
+                const totalMentions = stats.reduce((sum, s) => sum + s.count, 0);
+                const topCounter = stats[0];
+
+                container.innerHTML = `
+                    <div class="wrapped-card">
+                        <h3 style="font-size: 2em; margin-bottom: 30px;">📊 Report ${periodLabels[period]}</h3>
+                        
+                        <div class="wrapped-stat">
+                            <span class="wrapped-stat-value">${totalMentions}</span>
+                            <div class="wrapped-stat-label">menzioni totali nell'ultimo ${
+                                period === 'week' ? 'settimana' : 
+                                period === 'month' ? 'mese' : 
+                                'anno'
+                            }</div>
+                        </div>
+
+                        ${topCounter && topCounter.count > 0 ? `
+                            <div class="wrapped-stat" style="margin-top: 50px;">
+                                <div style="font-size: 1.5em; opacity: 0.9; margin-bottom: 15px;">🏆 Più Menzionato</div>
+                                <span class="wrapped-stat-value">${topCounter.name}</span>
+                                <div class="wrapped-stat-label">${topCounter.count} menzioni</div>
+                            </div>
+                        ` : ''}
+
+                        ${stats.length > 0 && totalMentions > 0 ? `
+                            <div class="wrapped-list" style="margin-top: 40px;">
+                                <h4 style="font-size: 1.3em; margin-bottom: 20px; text-align: center;">📈 Classifica Completa</h4>
+                                ${stats.map((stat, index) => stat.count > 0 ? `
+                                    <div class="wrapped-item">
+                                        <div>
+                                            <span style="font-size: 1.5em; margin-right: 15px;">
+                                                ${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
+                                            </span>
+                                            <span class="wrapped-item-name">${stat.name}</span>
+                                        </div>
+                                        <div class="wrapped-item-count">${stat.count}</div>
+                                    </div>
+                                ` : '').join('')}
+                            </div>
+                        ` : ''}
+
+                        ${totalMentions === 0 ? `
+                            <div style="padding: 40px; opacity: 0.7;">
+                                <p style="font-size: 1.2em;">Nessuna menzione nel periodo selezionato.<br>Inizia a tracciare le tue menzioni!</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        const app = new CounterManager();
+    </script>
+</body>
+</html>
